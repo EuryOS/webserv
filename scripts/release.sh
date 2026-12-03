@@ -87,7 +87,7 @@ if grep -Fq 'git+https://github.com/EuryOS/EuryOS' "$WEBSERV_ROOT/service/Cargo.
     exit 2
 fi
 
-SDK_BUNDLE="$WEBSERV_ROOT/sdk/eury-sdk-bundle/0.1.0/build.sh"
+SDK_BUNDLE="$WEBSERV_ROOT/sdk/eury-sdk-bundle/0.2.0/build.sh"
 BUILD_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/webserv-release-build.XXXXXX")
 PACKAGE_STAGE=$(mktemp -d "${TMPDIR:-/tmp}/webserv-release-package.XXXXXX")
 cleanup() {
@@ -122,7 +122,7 @@ else
     PACKAGE_TOOL_PATH=$(command -v "$PACKAGE_TOOL" 2>/dev/null || true)
 fi
 if [ -z "$PACKAGE_TOOL_PATH" ] || [ ! -x "$PACKAGE_TOOL_PATH" ]; then
-    echo "release: eury-package is required; install eury-package 0.1.0 or set EURY_PACKAGE_BIN" >&2
+    echo "release: eury-package is required; install eury-package 0.2.0 or set EURY_PACKAGE_BIN" >&2
     exit 2
 fi
 

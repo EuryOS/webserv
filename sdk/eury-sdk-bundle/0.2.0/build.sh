@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 set -eu
 
 # This wrapper turns the bundle's target template into a target specification
@@ -25,8 +26,14 @@ if [ ! -f "$SDK_PROJECT_MANIFEST" ]; then
     echo "EuryOS SDK: no Cargo.toml at $SDK_PROJECT_ROOT" >&2
     exit 2
 fi
+# 0.2.0 declares the main stack in the target template (`-z stack-size`, a PT_GNU_STACK header
+# the loader maps below a guard page). A template without it would build an image with no stack.
+if [ -f "$SDK_TEMPLATE" ] && ! grep -q 'stack-size=' "$SDK_TEMPLATE"; then
+    echo "EuryOS SDK: the 0.2.0 target template declares no stack-size" >&2
+    exit 2
+fi
 if [ ! -f "$SDK_TEMPLATE" ] || [ ! -f "$SDK_LINKER" ]; then
-    echo "EuryOS SDK: incomplete 0.1.0 bundle at $SDK_BUNDLE_ROOT" >&2
+    echo "EuryOS SDK: incomplete 0.2.0 bundle at $SDK_BUNDLE_ROOT" >&2
     exit 2
 fi
 

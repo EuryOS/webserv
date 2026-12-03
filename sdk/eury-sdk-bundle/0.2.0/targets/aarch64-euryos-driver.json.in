@@ -10,9 +10,10 @@
     "linker-flavor": "ld.lld",
     "linker": "rust-lld",
     "pre-link-args": {
-        "ld.lld": ["-T__EURY_SDK_LINKER__"]
+        "ld.lld": ["-T__EURY_SDK_LINKER__", "-z", "stack-size=65536"]
     },
     "panic-strategy": "abort",
+    "stack-probes": {"kind": "inline"},
     "disable-redzone": true,
     "features": "+strict-align",
     "relocation-model": "static",

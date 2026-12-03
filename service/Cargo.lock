@@ -10,18 +10,18 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "eury-abi"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca8d3641449e8e5bddbcf4df540d9f16cee3159b7d8a5440b576645cb11adb65"
+checksum = "4e357a016841fed1d316a1d6e30b538e4c497e0b03e70daacb160205907e8cfe"
 dependencies = [
  "bitflags",
 ]
 
 [[package]]
 name = "eury-fs-client"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e5e627d67284b4451ac08c8651d23c86d6633f9b4feb6173f7d1bfd2327603b"
+checksum = "119e85f859b96bc7677ae4cf2a50c07211bd546117a14a15abf7a7a536eee504"
 dependencies = [
  "eury-fs-protocol",
  "eury-syscall",
@@ -29,18 +29,18 @@ dependencies = [
 
 [[package]]
 name = "eury-fs-protocol"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d87d4f3ae2c5cfc731ec8a83f738734dd9d741a6d5e8c8aa2dac3a4d07be2c8"
+checksum = "1a621434147903440f9032556b74288bcb705c5e0a48c02142bcaf45c19a5c12"
 dependencies = [
  "eury-abi",
 ]
 
 [[package]]
 name = "eury-sdk"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7988c66be9bd56691fd3af98491eff14b5ed02961a9e1391fc743f284075823"
+checksum = "c0f2ad15796d031e3838f713073ea4961e0597dc6841ff33818bf205bad9c015"
 dependencies = [
  "eury-abi",
  "eury-fs-client",
@@ -51,28 +51,29 @@ dependencies = [
 
 [[package]]
 name = "eury-shell-session"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f097ffef8589c10fdfc18a3985207e0807b2905488371d422052d378a38f73bc"
+checksum = "254005d508cf5209e6a2998f15deb9ada6922d6954af1f853525d034326f3546"
 dependencies = [
  "eury-fs-client",
+ "eury-fs-protocol",
  "eury-syscall",
 ]
 
 [[package]]
 name = "eury-syscall"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "575794b317e58903766cff2f48166176bf8e7bb9c0d364c51b10588d35bcc2c3"
+checksum = "4be5a7cfc3895c63160443afe2603501f2d09cd75ad8c3c6e98838bcd50376b0"
 dependencies = [
  "eury-abi",
 ]
 
 [[package]]
 name = "euryos-libos"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1e5e387bb88bded9aa7f8fb5b90a043565c40516487ea199a4c8bb6c99e7629"
+checksum = "56388bf2a6f38306f363113c26163089c0d7f63f996acad5ae584d7566cc2b51"
 dependencies = [
  "eury-abi",
  "eury-syscall",

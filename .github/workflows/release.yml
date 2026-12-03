@@ -168,7 +168,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Check shell scripts
-        run: sh -n scripts/release.sh sdk/eury-sdk-bundle/0.1.0/build.sh
+        run: sh -n scripts/release.sh sdk/eury-sdk-bundle/0.2.0/build.sh
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -177,7 +177,7 @@ jobs:
         run: cargo test -p webserv-core
 
       - name: Build standalone EuryOS service
-        run: sh sdk/eury-sdk-bundle/0.1.0/build.sh service
+        run: sh sdk/eury-sdk-bundle/0.2.0/build.sh service
 
   release:
     name: Build and publish package release
@@ -200,7 +200,7 @@ jobs:
           components: rust-src, llvm-tools-preview, rustfmt, clippy
 
       - name: Install public package tool
-        run: cargo install eury-package --version 0.1.0 --locked --root "$RUNNER_TEMP/eury-package"
+        run: cargo install eury-package --version 0.2.0 --locked --root "$RUNNER_TEMP/eury-package"
 
       - name: Build release artifacts
         env:

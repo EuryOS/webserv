@@ -46,11 +46,11 @@ capabilities. Its `eury-sdk` compatibility version is pinned in
 `service/Cargo.toml`, `service/Cargo.lock`, and the package metadata. The
 public protocol core and the standalone service use separate Cargo workspaces,
 and the service resolves its client SDK from crates.io; no EuryOS source
-checkout is required. The checked-in `sdk/eury-sdk-bundle/0.1.0` is the
+checkout is required. The checked-in `sdk/eury-sdk-bundle/0.2.0` is the
 standalone target/toolchain/linker input for this example. Build it with:
 
 ```sh
-sh sdk/eury-sdk-bundle/0.1.0/build.sh service
+sh sdk/eury-sdk-bundle/0.2.0/build.sh service
 ```
 
 The system repository's `make build-webserv` target remains the image-packaging

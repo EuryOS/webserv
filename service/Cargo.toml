@@ -16,6 +16,6 @@ webserv-core = { package = "webserv-core", path = ".." }
 
 # The published client SDK is pinned per release so the binary is reproducible
 # and cannot silently follow an incompatible OS/runtime boundary.
-eury-sdk = { version = "0.1.0", features = ["absorber", "heap"] }
+eury-sdk = { version = "0.2.0", features = ["absorber", "heap"] }
 
 [workspace]

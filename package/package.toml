@@ -19,7 +19,7 @@ repository = "https://github.com/EuryOS/webserv.git"
 # version is part of the package contract; the service Cargo.lock records the
 # registry source and exact resolved package graph.
 sdk = "eury-sdk"
-sdk_version = "0.1.0"
+sdk_version = "0.2.0"
 
 [component.webserv]
 kind = "service"
